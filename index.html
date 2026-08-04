@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Tourist AI V2</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css">
+
+</head>
+
+<body>
+
+<!-- SPLASH SCREEN -->
+
+<div id="splashScreen" class="splash-screen">
+
+<div class="logo-box">
+
+<i class="fa-solid fa-earth-asia"></i>
+
+<h1>Tourist AI</h1>
+
+<p>Discover India Smarter</p>
+
+</div>
+
+</div>
+
+<!-- LOGIN -->
+
+<div id="loginPage" class="login-page">
+
+<div class="login-card">
+
+<i class="fa-solid fa-user-circle"></i>
+
+<h2>Welcome</h2>
+
+<p>Continue as Guest</p>
+
+<input
+type="text"
+id="username"
+placeholder="Enter Your Name">
+
+<button id="loginBtn">
+
+Continue
+
+</button>
+
+</div>
+
+</div>
+
+<!-- MAIN APP -->
+
+<div id="appContainer" class="app hidden">
+
+<header>
+
+<div class="header-left">
+
+<h2 id="welcomeText">
+
+Hello 👋
+
+</h2>
+
+<p>
+
+Explore Amazing Places
+
+</p>
+
+</div>
+
+<div class="header-right">
+
+<button id="notificationBtn">
+
+<i class="fa-solid fa-bell"></i>
+
+</button>
+
+<button id="settingsBtn">
+
+<i class="fa-solid fa-gear"></i>
+
+</button>
+
+</div>
+
+</header>
+
+<!-- SEARCH -->
+
+<section class="search-area">
+
+<div class="search-box">
+
+<input
+type="text"
+id="searchInput"
+placeholder="Search destination...">
+
+<button id="searchBtn">
+
+<i class="fa-solid fa-search"></i>
+
+</button>
+
+</div>
+
+</section>
+
+<!-- HERO -->
+
+<section class="hero">
+
+<img
+src="https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=1200"
+alt="Hero">
+
+<div class="hero-overlay">
+
+<h2>
+
+Plan Your Dream Journey
+
+</h2>
+
+<p>
+
+AI will create your travel plan
+
+</p>
+
+<button id="startPlanningBtn">
+
+Start Planning
+
+</button>
+
+</div>
+
+</section>
+
+<!-- =========================
+     CATEGORIES
+========================== -->
+
+<section class="categories">
+
+    <h3>Categories</h3>
+
+    <div class="category-grid">
+
+        <div class="category-card" id="historicBtn">
+            <i class="fa-solid fa-landmark"></i>
+            <span>Historic</span>
+        </div>
+
+        <div class="category-card" id="beachBtn">
+            <i class="fa-solid fa-umbrella-beach"></i>
+            <span>Beaches</span>
+        </div>
+
+        <div class="category-card" id="mountainBtn">
+            <i class="fa-solid fa-mountain"></i>
+            <span>Mountains</span>
+        </div>
+
+        <div class="category-card" id="templeBtn">
+            <i class="fa-solid fa-gopuram"></i>
+            <span>Temples</span>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =========================
+     AI RECOMMENDATIONS
+========================== -->
+
+<section class="recommend">
+
+    <div class="section-title">
+
+        <h3>🤖 AI Recommended</h3>
+
+        <button id="viewAllBtn">View All</button>
+
+    </div>
+
+    <div class="recommend-card">
+
+        <img
+        src="https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?w=1200"
+        alt="Goa">
+
+        <div class="recommend-info">
+
+            <h3>Goa Beach Trip</h3>
+
+            <p>
+            Perfect for a 3 Day Vacation with Friends.
+            </p>
+
+            <button id="goaPlanBtn">
+
+                Generate AI Plan
+
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =========================
+     POPULAR DESTINATIONS
+========================== -->
+
+<section class="popular">
+
+<h3>Popular Destinations</h3>
+
+<div class="place-list">
+
+<div class="place-card">
+
+<img
+src="https://images.unsplash.com/photo-1564507592333-c60657eea523?w=1200">
+
+<div class="place-content">
+
+<h3>Taj Mahal</h3>
+
+<p>Agra, Uttar Pradesh</p>
+
+<div class="rating">
+
+⭐ 4.9
+
+</div>
+
+<button class="detailsBtn">
+
+View Details
+
+</button>
+
+</div>
+
+</div>
+
+<div class="place-card">
+
+<img
+src="https://images.unsplash.com/photo-1529253355930-ddbe423a2ac7?w=1200">
+
+<div class="place-content">
+
+<h3>Gateway of India</h3>
+
+<p>Mumbai, Maharashtra</p>
+
+<div class="rating">
+
+⭐ 4.8
+
+</div>
+
+<button class="detailsBtn">
+
+View Details
+
+</button>
+
+</div>
+
+</div>
+
+<div class="place-card">
+
+<img
+src="https://images.unsplash.com/photo-1477587458883-47145ed94245?w=1200">
+
+<div class="place-content">
+
+<h3>Jaipur</h3>
+
+<p>Rajasthan</p>
+
+<div class="rating">
+
+⭐ 4.7
+
+</div>
+
+<button class="detailsBtn">
+
+View Details
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- =========================
+     QUICK SERVICES
+========================== -->
+
+<section class="services">
+
+<h3>Travel Services</h3>
+
+<div class="service-grid">
+
+<button id="hotelBtn">
+
+<i class="fa-solid fa-hotel"></i>
+
+Hotels
+
+</button>
+
+<button id="restaurantBtn">
+
+<i class="fa-solid fa-utensils"></i>
+
+Restaurants
+
+</button>
+
+<button id="guideBtn">
+
+<i class="fa-solid fa-user-tie"></i>
+
+Tour Guide
+
+</button>
+
+<button id="mapBtn">
+
+<i class="fa-solid fa-map-location-dot"></i>
+
+Maps
+
+</button>
+
+<button id="weatherBtn">
+
+<i class="fa-solid fa-cloud-sun"></i>
+
+Weather
+
+</button>
+
+<button id="sosBtn">
+
+<i class="fa-solid fa-triangle-exclamation"></i>
+
+SOS
+
+</button>
+
+</div>
+
+</section>
+
+<!-- =========================
+     REVIEWS
+========================== -->
+
+<section class="reviews">
+
+<h3>User Reviews</h3>
+
+<div class="review-card">
+
+<h4>Rahul Sharma ⭐⭐⭐⭐⭐</h4>
+
+<p>
+
+Amazing experience.
+AI Trip Planner saved lots of time.
+
+</p>
+
+</div>
+
+<div class="review-card">
+
+<h4>Priya Patil ⭐⭐⭐⭐☆</h4>
+
+<p>
+
+Very beautiful interface and easy to use.
+
+</p>
+
+</div>
+
+</section>
+
+<!-- =========================
+     BOTTOM NAVIGATION
+========================== -->
+
+<nav class="bottom-nav">
+
+    <div class="nav-item active" id="homeNav">
+        <i class="fa-solid fa-house"></i>
+        <span>Home</span>
+    </div>
+
+    <div class="nav-item" id="exploreNav">
+        <i class="fa-solid fa-compass"></i>
+        <span>Explore</span>
+    </div>
+
+    <div class="nav-item" id="favoriteNav">
+        <i class="fa-solid fa-heart"></i>
+        <span>Favorites</span>
+    </div>
+
+    <div class="nav-item" id="plannerNav">
+        <i class="fa-solid fa-route"></i>
+        <span>Planner</span>
+    </div>
+
+    <div class="nav-item" id="profileNav">
+        <i class="fa-solid fa-user"></i>
+        <span>Profile</span>
+    </div>
+
+</nav>
+
+<!-- =========================
+     AI PLANNER MODAL
+========================== -->
+
+<div class="modal" id="plannerModal">
+
+<div class="modal-content">
+
+<h2>🤖 AI Trip Planner</h2>
+
+<p>Select Your Trip Type</p>
+
+<select id="tripType">
+
+<option>Solo Trip</option>
+<option>Family Trip</option>
+<option>Friends Trip</option>
+<option>Adventure Trip</option>
+<option>Honeymoon</option>
+
+</select>
+
+<button id="generatePlanBtn">
+
+Generate Plan
+
+</button>
+
+<button id="closePlannerBtn">
+
+Close
+
+</button>
+
+</div>
+
+</div>
+
+<!-- =========================
+     DETAILS MODAL
+========================== -->
+
+<div class="modal" id="detailsModal">
+
+<div class="modal-content">
+
+<h2>Destination Details</h2>
+
+<p id="detailsText">
+
+Destination information will appear here.
+
+</p>
+
+<button id="closeDetailsBtn">
+
+Close
+
+</button>
+
+</div>
+
+</div>
+
+<!-- =========================
+     PROFILE MODAL
+========================== -->
+
+<div class="modal" id="profileModal">
+
+<div class="modal-content">
+
+<img
+src="https://i.pravatar.cc/150"
+class="profile-image">
+
+<h2 id="profileName">
+
+Guest User
+
+</h2>
+
+<p>
+
+Traveller Profile
+
+</p>
+
+<button id="editProfileBtn">
+
+Edit Profile
+
+</button>
+
+<button id="closeProfileBtn">
+
+Close
+
+</button>
+
+</div>
+
+</div>
+
+<!-- =========================
+     SETTINGS MODAL
+========================== -->
+
+<div class="modal" id="settingsModal">
+
+<div class="modal-content">
+
+<h2>Settings</h2>
+
+<button id="darkModeBtn">
+
+🌙 Toggle Dark Mode
+
+</button>
+
+<button id="notificationToggleBtn">
+
+🔔 Notifications
+
+</button>
+
+<button id="closeSettingsBtn">
+
+Close
+
+</button>
+
+</div>
+
+</div>
+
+<!-- =========================
+     HOTEL MODAL
+========================== -->
+
+<div class="modal" id="hotelModal">
+
+<div class="modal-content">
+
+<h2>Nearby Hotels</h2>
+
+<p>
+
+Hotel Taj Palace<br>
+
+The Oberoi<br>
+
+ITC Grand Central
+
+</p>
+
+<button id="closeHotelBtn">
+
+Close
+
+</button>
+
+</div>
+
+</div>
+
+<!-- =========================
+     RESTAURANT MODAL
+========================== -->
+
+<div class="modal" id="restaurantModal">
+
+<div class="modal-content">
+
+<h2>Restaurants</h2>
+
+<p>
+
+Barbeque Nation<br>
+
+Mainland China<br>
+
+Domino's
+
+</p>
+
+<button id="closeRestaurantBtn">
+
+Close
+
+</button>
+
+</div>
+
+</div>
+
+<!-- =========================
+     WEATHER MODAL
+========================== -->
+
+<div class="modal" id="weatherModal">
+
+<div class="modal-content">
+
+<h2>Today's Weather</h2>
+
+<p>
+
+🌤 29°C
+
+<br>
+
+Humidity : 68%
+
+</p>
+
+<button id="closeWeatherBtn">
+
+Close
+
+</button>
+
+</div>
+
+</div>
+
+<!-- =========================
+     SOS MODAL
+========================== -->
+
+<div class="modal" id="sosModal">
+
+<div class="modal-content">
+
+<h2>Emergency Contacts</h2>
+
+<p>
+
+🚓 Police : 100
+
+<br>
+
+🚑 Ambulance : 108
+
+<br>
+
+👩 Women Helpline : 1091
+
+</p>
+
+<button id="closeSOSBtn">
+
+Close
+
+</button>
+
+</div>
+
+</div>
+
+<!-- =========================
+     TOAST
+========================== -->
+
+<div id="toast">
+
+Welcome
+
+</div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+
+</html>
